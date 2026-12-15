@@ -52,11 +52,11 @@ function candidateInstanceDirs() {
 	const home = homedir();
 	const linuxConfig = flavor => join(home, '.config', flavor);
 	const macConfig = flavor => join(home, 'Library', 'Application Support', flavor);
+	const windowsConfig = flavor => (process.env.APPDATA ? [join(process.env.APPDATA, flavor)] : []);
 	const roots = [
 		join(home, '.vscode-server', 'data'),
 		join(home, '.vscode-server-insiders', 'data'),
-		...['Code', 'Code - Insiders', 'Code - OSS', 'VSCodium', 'Cursor'].flatMap(f => [linuxConfig(f), macConfig(f)]),
-		...(process.env.APPDATA ? [join(process.env.APPDATA, 'Code'), join(process.env.APPDATA, 'Code - Insiders')] : []),
+		...['Code', 'Code - Insiders', 'Code - OSS', 'VSCodium', 'Cursor'].flatMap(f => [linuxConfig(f), macConfig(f), ...windowsConfig(f)]),
 	];
 	return roots.map(r => join(r, 'User', 'globalStorage', EXTENSION_STORAGE_ID, 'instances'));
 }
